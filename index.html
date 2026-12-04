@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MAJIN SERVICE en Tarapoto. Estampados en 1 hora, impresión DTF, uniformes sublimados y servicio técnico.">
+  <title>MAJIN SERVICE | Estampados y servicios en Tarapoto</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --ink: #17342b;
+      --muted: #43564e;
+      --accent: #a22436;
+      --accent-dark: #791829;
+      --paper: #faf4e8;
+      --line: #e9dac3;
+    }
+    body { background: var(--paper); }
+    main > [id], footer[id] { scroll-margin-top: 90px; }
+    a:focus-visible { outline: 3px solid #bb7829; outline-offset: 4px; }
+    .site-header { background: #fffbf2; gap: 16px; }
+    .nav {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      gap: clamp(10px, 3vw, 30px);
+    }
+    .categories-section, .contact-section {
+      background-color: #123e32;
+      background-image:
+        radial-gradient(circle, #fff8eab8 1px, transparent 2px),
+        radial-gradient(circle, #f7d4959c 1.5px, transparent 2.5px),
+        radial-gradient(ellipse at 87% 12%, #387053, transparent 55%),
+        linear-gradient(120deg, #102e27, #184b3a);
+      background-size: 61px 79px, 107px 89px, auto, auto;
+      background-position: 0 0, 29px 18px, center, center;
+    }
+    .hero {
+      height: auto;
+      min-height: clamp(365px, 46vw, 520px);
+      padding: 65px 6%;
+      justify-content: center;
+      text-align: center;
+      background: #102e27;
+      border-bottom: 4px solid #d7ae68;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #102e274a, #102e27db),
+        url("portada1.png") center 37% / cover no-repeat;
+      content: "";
+    }
+    .hero::after {
+      position: absolute;
+      inset: 17px;
+      border: 1px solid #f4d39955;
+      border-radius: 10px;
+      pointer-events: none;
+      content: "";
+    }
+    .hero-content { margin: 0; }
+    .hero h1 { font-size: clamp(34px, 7.5vw, 82px); line-height: 1.05; }
+    .hero h1 span { color: #ffdb99; }
+    .hero-content > p:not(.eyebrow) {
+      margin-inline: auto;
+      max-width: 430px;
+      color: #fff9eb;
+    }
+    .ornament {
+      display: block;
+      margin-bottom: 18px;
+      color: #ffdb99;
+      font-size: 25px;
+      letter-spacing: .35em;
+    }
+    .hero .btn { background: var(--accent); border: 1px solid #f8d28d; }
+    .hero .btn:hover { background: var(--accent-dark); }
+    .categories-section {
+      background-color: #173e33;
+      padding-block: clamp(40px, 7vw, 86px);
+    }
+    .section-heading { margin-bottom: 32px; }
+    .section-heading h2 { color: #fff5df; }
+    .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .category-card {
+      position: relative;
+      border-radius: 12px;
+      border-color: #d7ae68;
+      background: #fffbf2;
+      box-shadow: 0 7px 22px #6845240c;
+    }
+    .category-card:hover { border-color: #c68a3d; }
+    .card-ornaments {
+      position: absolute;
+      inset: 10px 10px auto;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      pointer-events: none;
+    }
+    .santa-hat {
+      position: relative;
+      width: 34px;
+      height: 27px;
+      margin: 5px 0 0 3px;
+      border-radius: 65% 52% 18% 18%;
+      background: linear-gradient(135deg, #d64453, #931a2d);
+      filter: drop-shadow(0 2px 3px #26170f80);
+      transform: rotate(-17deg);
+    }
+    .santa-hat::before, .santa-hat::after {
+      position: absolute;
+      background: #fff9ef;
+      content: "";
+    }
+    .santa-hat::before { inset: auto -2px 0; height: 8px; border-radius: 9px; }
+    .santa-hat::after { top: -4px; right: -3px; width: 11px; height: 11px; border-radius: 50%; }
+    .reindeer {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #d7ae68;
+      border-radius: 50%;
+      background: #fff5df;
+      font-size: 21px;
+      box-shadow: 0 2px 8px #26170f55;
+    }
+    .image-wrap { height: auto; aspect-ratio: 1; background: #182f27; }
+    .image-wrap img { display: block; object-fit: contain; }
+    .category-card:hover img { transform: none; }
+    .card-copy { padding: 19px; }
+    .card-copy h3 { margin-top: 0; line-height: 1.25; }
+    .contact-section { padding-block: 48px; border-top: 4px solid #d7ae68; }
+    .contact-inner h2 { max-width: 680px; }
+    .contact-inner p:not(.eyebrow) { color: #fff5df; margin-bottom: 0; }
+    .contact-inner .btn { background: #ffdb99; color: #17342b; }
+    .contact-inner .btn:hover { background: #fff0d1; }
+    html:has(.service-dialog[open]) { overflow: hidden; }
+    .service-dialog {
+      width: min(460px, calc(100% - 28px));
+      max-height: calc(100% - 28px);
+      padding: 0;
+      border: 2px solid #d7ae68;
+      border-radius: 20px;
+      background: #fffbf2;
+      color: var(--ink);
+      box-shadow: 0 20px 65px #071e19a0;
+      overflow: auto;
+    }
+    .service-dialog::backdrop { background: #081e18c4; }
+    .dialog-heading {
+      padding: 22px 18px 20px;
+      background:
+        radial-gradient(circle, #ffdb99a8 1px, transparent 2px) 0 0 / 28px 29px,
+        linear-gradient(135deg, #184a3a, #102e27);
+      color: #fff9eb;
+      text-align: center;
+    }
+    .dialog-heading .ornament { margin-bottom: 8px; font-size: 20px; }
+    .dialog-heading h2 { margin: 0; font-size: clamp(21px, 5.5vw, 26px); line-height: 1.2; }
+    .dialog-content { padding: 20px; }
+    .dialog-content > p { margin: 0 0 12px; font-size: 14px; }
+    #dialog-preview {
+      margin: 0 0 20px;
+      padding: 13px 15px;
+      border-left: 4px solid #a22436;
+      border-radius: 6px;
+      background: #f5e9d5;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dialog-actions .btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #14663e;
+      border-radius: 8px;
+      background: #14663e;
+      color: #fff;
+      font: 700 14px/1.3 'DM Sans', Arial, sans-serif;
+      text-align: center;
+      cursor: pointer;
+    }
+    .dialog-actions .btn:hover { background: #0d4c2e; }
+    .dialog-actions .dialog-stay { border-color: #a22436; background: #fffbf2; color: #8a2030; }
+    .dialog-actions .dialog-stay:hover { background: #f5e9d5; }
+    .dialog-actions .btn:focus-visible { outline: 3px solid #bb7829; outline-offset: 3px; }
+    @media (max-width: 400px) {
+      .dialog-actions { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 980px) {
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .site-header { height: auto; min-height: 70px; gap: 10px; }
+      .brand { font-size: 14px; gap: 7px; }
+      .brand img { width: 34px; height: 34px; }
+      .nav { font-size: 12px; }
+      .nav .nav-contact { padding: 8px; }
+      .hero {
+        min-height: 0;
+        padding: clamp(138px, 42vw, 235px) 6% 34px;
+      }
+      .hero::before {
+        bottom: auto;
+        aspect-ratio: 966 / 570;
+        background:
+          linear-gradient(180deg, transparent 22%, #102e274d 55%, #102e27),
+          url("portada1.png") center top / 100% auto no-repeat;
+      }
+      .hero::after { inset: 10px; }
+      .ornament { margin-bottom: 10px; font-size: 19px; }
+      .hero h1 { margin-bottom: 12px; }
+      .hero-content > p:not(.eyebrow) { margin: 0 auto 20px; }
+      .category-grid { grid-template-columns: 1fr; gap: 18px; }
+      .image-wrap { aspect-ratio: auto; }
+      .image-wrap img { height: auto; }
+      .card-copy p { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="MAJIN SERVICE, inicio">
+      <img src="logo.png" alt="" width="48" height="48">
+      <span>MAJIN <b>SERVICE</b></span>
+    </a>
+    <nav class="nav" aria-label="Menú principal">
+      <a href="#servicios">Servicios</a>
+      <a class="nav-contact" href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="ornament" aria-hidden="true">✦ ❄ ✦</span>
+        <h1>MAJIN <span>SERVICE</span></h1>
+        <p>Estampados y uniformes personalizados en Tarapoto.</p>
+        <a class="btn btn-primary" href="#servicios">Ver servicios</a>
+      </div>
+    </section>
+
+    <section class="categories-section" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="section">
+        <div class="section-heading">
+          <h2 id="titulo-servicios">Nuestros servicios</h2>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20cotizar%20estampados%20en%201%20hora.%20%C2%BFCu%C3%A1l%20es%20el%20precio%20y%20la%20disponibilidad%3F" target="_blank" rel="noopener">
+            <div class="card-ornaments" aria-hidden="true">
+              <span class="santa-hat"></span><span class="reindeer">🦌</span>
+            </div>
+            <div class="image-wrap"><img src="estampado.jpg" alt="" width="1024" height="1024" loading="lazy"></div>
+            <div class="card-copy">
+              <h3>Estampados en 1 hora</h3>
+              <p>Personaliza tus prendas con tu propio diseño.</p>
+              <b>Consultar <span aria-hidden="true">→</span></b>
+            </div>
+          </a>
+          <a class="category-card" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20cotizar%20una%20impresi%C3%B3n%20DTF.%20%C2%BFQu%C3%A9%20tama%C3%B1os%20ofrecen%20y%20cu%C3%A1nto%20cuesta%3F" target="_blank" rel="noopener">
+            <div class="card-ornaments" aria-hidden="true">
+              <span class="santa-hat"></span><span class="reindeer">🦌</span>
+            </div>
+            <div class="image-wrap"><img src="oferta-2.jpg" alt="" width="736" height="876" loading="lazy"></div>
+            <div class="card-copy">
+              <h3>Impresión DTF</h3>
+              <p>Impresión de diseños y logotipos para aplicar en prendas.</p>
+              <b>Consultar <span aria-hidden="true">→</span></b>
+            </div>
+          </a>
+          <a class="category-card" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20cotizar%20uniformes%20sublimados.%20%C2%BFQu%C3%A9%20opciones%20tienen%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+            <div class="card-ornaments" aria-hidden="true">
+              <span class="santa-hat"></span><span class="reindeer">🦌</span>
+            </div>
+            <div class="image-wrap"><img src="uniformes.jpg" alt="" width="735" height="940" loading="lazy"></div>
+            <div class="card-copy">
+              <h3>Uniformes sublimados</h3>
+              <p>Uniformes personalizados para equipos y empresas.</p>
+              <b>Consultar <span aria-hidden="true">→</span></b>
+            </div>
+          </a>
+          <a class="category-card" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20consultar%20por%20el%20servicio%20t%C3%A9cnico%20para%20mi%20m%C3%A1quina%20de%20coser.%20%C2%BFC%C3%B3mo%20puedo%20coordinar%20una%20revisi%C3%B3n%3F" target="_blank" rel="noopener">
+            <div class="card-ornaments" aria-hidden="true">
+              <span class="santa-hat"></span><span class="reindeer">🦌</span>
+            </div>
+            <div class="image-wrap"><img src="mecanico.jpg" alt="" width="1081" height="1080" loading="lazy"></div>
+            <div class="card-copy">
+              <h3>Servicio técnico</h3>
+              <p>Mantenimiento y reparación de máquinas de coser.</p>
+              <b>Consultar <span aria-hidden="true">→</span></b>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-section" id="contacto">
+    <div class="section contact-inner">
+      <div>
+        <h2>¿Tienes un pedido personalizado?</h2>
+        <p>Visítanos en MAJIN SERVICE, Jr. Alfonso Ugarte 442, Tarapoto.</p>
+      </div>
+      <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=Jr.%20Alfonso%20Ugarte%20442%2C%20Tarapoto" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">&nbsp;↗</span></a>
+    </div>
+  </footer>
+
+  <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-intro dialog-preview">
+    <div class="dialog-heading">
+      <span class="ornament" aria-hidden="true">✦ ❄ ✦</span>
+      <h2 id="dialog-title">Consultar servicio</h2>
+    </div>
+    <div class="dialog-content">
+      <p id="dialog-intro">Este mensaje quedará listo para enviar en WhatsApp.</p>
+      <blockquote id="dialog-preview"></blockquote>
+      <div class="dialog-actions">
+        <a class="btn" id="dialog-go" target="_blank" rel="noopener">Ir a WhatsApp</a>
+        <button class="btn dialog-stay" type="button" id="dialog-stay" autofocus>Quedarme en la web</button>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    const dialog = document.getElementById('service-dialog');
+    const title = document.getElementById('dialog-title');
+    const preview = document.getElementById('dialog-preview');
+    const go = document.getElementById('dialog-go');
+    const stay = document.getElementById('dialog-stay');
+    let activeCard;
+
+    if (typeof dialog.showModal === 'function') {
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.addEventListener('click', event => {
+          event.preventDefault();
+          const url = new URL(card.href);
+          activeCard = card;
+          title.textContent = card.querySelector('h3').textContent;
+          preview.textContent = url.searchParams.get('text');
+          go.href = url.href;
+          dialog.showModal();
+        });
+      });
+      stay.addEventListener('click', () => dialog.close());
+      go.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => activeCard?.focus());
+    }
+  </script>
+</body>
+</html>
