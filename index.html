@@ -240,8 +240,8 @@
     .polo-scene {
       display: grid;
       position: relative;
-      height: clamp(180px, 50vh, 395px);
-      height: clamp(180px, 50dvh, 395px);
+      --stage-height: clamp(180px, 50vh, 395px);
+      height: var(--stage-height);
       margin: 0 0 12px;
       place-items: center;
       overflow: hidden;
@@ -250,6 +250,9 @@
       background:
         radial-gradient(circle, #ffdb9988 1px, transparent 2px) 0 0 / 39px 51px,
         radial-gradient(ellipse at 50% 35%, #d1aa75, #785644 48%, #2f2528 89%);
+    }
+    @supports (height: 1dvh) {
+      .polo-scene { --stage-height: clamp(180px, 50dvh, 395px); }
     }
     .polo-scene::after {
       content: "";
@@ -266,8 +269,7 @@
     .polo-shirt {
       position: relative;
       z-index: 1;
-      height: 84%;
-      max-width: 88%;
+      width: min(88%, calc(var(--stage-height) * .84 * var(--shirt-ratio, 1)));
       aspect-ratio: var(--shirt-ratio, 1);
       animation: polo-sway 5.5s ease-in-out infinite;
       filter: drop-shadow(7px 12px 8px #1e100978);
@@ -289,7 +291,7 @@
       0%, 100% { transform: translateY(0) rotateY(-24deg) rotateZ(-2deg); }
       50% { transform: translateY(-6px) rotateY(26deg) rotateZ(2deg); }
     }
-+    [data-model="santa-rojo"] {
+    [data-model="santa-rojo"] {
       --shirt-ratio: 1.007;
       --art-width: 172.41%;
       --art-left: -37.93%;
@@ -441,7 +443,7 @@
         <a class="polo-return" href="#servicios">← Volver a servicios</a>
         <h2 id="polo-catalog-title">Polos navideños sublimados</h2>
         <div class="polo-grid">
-+          <a class="polo-card" data-model="santa-rojo" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20pedir%20el%20modelo%20%C2%ABPolo%20navide%C3%B1o%20para%20ni%C3%B1a%20%E2%80%93%20Santa%20Claus%20rojo%C2%BB.%20%C2%BFQu%C3%A9%20tallas%20tienen%20disponibles%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+          <a class="polo-card" data-model="santa-rojo" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20pedir%20el%20modelo%20%C2%ABPolo%20navide%C3%B1o%20para%20ni%C3%B1a%20%E2%80%93%20Santa%20Claus%20rojo%C2%BB.%20%C2%BFQu%C3%A9%20tallas%20tienen%20disponibles%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
             <img src="polo-santa-claus-rojo.png" alt="" width="896" height="1200" loading="lazy">
             <span class="polo-card-copy"><strong>Polo navideño para niña – Santa Claus rojo</strong><span>Ver diseño <span aria-hidden="true">→</span></span></span>
           </a>
