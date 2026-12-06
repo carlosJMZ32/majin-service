@@ -143,7 +143,7 @@
     .contact-inner p:not(.eyebrow) { color: #fff5df; margin-bottom: 0; }
     .contact-inner .btn { background: #ffdb99; color: #17342b; }
     .contact-inner .btn:hover { background: #fff0d1; }
-    html:has(.service-dialog[open]) { overflow: hidden; }
+    html:has(dialog[open]) { overflow: hidden; }
     .service-dialog {
       width: min(460px, calc(100% - 28px));
       max-height: calc(100% - 28px);
@@ -194,6 +194,135 @@
     .dialog-actions .dialog-stay { border-color: #a22436; background: #fffbf2; color: #8a2030; }
     .dialog-actions .dialog-stay:hover { background: #f5e9d5; }
     .dialog-actions .btn:focus-visible { outline: 3px solid #bb7829; outline-offset: 3px; }
+    .polo-catalog { display: none; background: #f5e9d5; padding: clamp(36px, 6vw, 72px) 0; }
+    .polo-catalog:target { display: block; }
+    .polo-catalog h2 {
+      margin: 16px 0 24px;
+      font: 800 clamp(25px, 5vw, 41px)/1.1 Montserrat, sans-serif;
+      letter-spacing: -.035em;
+    }
+    .polo-return { display: inline-block; color: #8a2030; font-weight: 800; font-size: 14px; }
+    .polo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .polo-card {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      border: 1px solid #d7ae68;
+      border-radius: 14px;
+      background: #fffbf2;
+      box-shadow: 0 7px 18px #432c1715;
+      transition: transform .2s;
+    }
+    .polo-card:hover { transform: translateY(-4px); }
+    .polo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      background: #eadfd2;
+    }
+    .polo-card-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 12px;
+      font-size: clamp(13px, 1.8vw, 16px);
+      line-height: 1.3;
+    }
+    .polo-card-copy > span { color: #8a2030; font-weight: 800; font-size: 12px; }
+    .polo-dialog { width: min(545px, calc(100% - 24px)); }
+    .polo-dialog[open] { animation: polo-open .28s ease-out both; }
+    .polo-dialog .dialog-heading { padding: 14px 15px; }
+    .polo-dialog .dialog-heading h2 { font-size: clamp(17px, 4.6vw, 23px); }
+    .polo-dialog .dialog-content { padding: 12px; }
+    .polo-scene {
+      display: grid;
+      position: relative;
+      height: clamp(180px, 50vh, 395px);
+      height: clamp(180px, 50dvh, 395px);
+      margin: 0 0 12px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 11px;
+      perspective: 720px;
+      background:
+        radial-gradient(circle, #ffdb9988 1px, transparent 2px) 0 0 / 39px 51px,
+        radial-gradient(ellipse at 50% 35%, #d1aa75, #785644 48%, #2f2528 89%);
+    }
+    .polo-scene::after {
+      content: "";
+      position: absolute;
+      bottom: 4%;
+      left: 25%;
+      right: 25%;
+      height: 10%;
+      border-radius: 50%;
+      background: #170e0e50;
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .polo-shirt {
+      position: relative;
+      z-index: 1;
+      height: 84%;
+      max-width: 88%;
+      aspect-ratio: var(--shirt-ratio, 1);
+      animation: polo-sway 5.5s ease-in-out infinite;
+      filter: drop-shadow(7px 12px 8px #1e100978);
+    }
+    .polo-shirt img {
+      position: absolute;
+      top: var(--art-top);
+      left: var(--art-left);
+      width: var(--art-width);
+      max-width: none;
+      height: auto;
+      clip-path: var(--shirt-outline);
+    }
+    @keyframes polo-open {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes polo-sway {
+      0%, 100% { transform: translateY(0) rotateY(-24deg) rotateZ(-2deg); }
+      50% { transform: translateY(-6px) rotateY(26deg) rotateZ(2deg); }
+    }
++    [data-model="santa-rojo"] {
+      --shirt-ratio: 1.007;
+      --art-width: 172.41%;
+      --art-left: -37.93%;
+      --art-top: -67.44%;
+      --shirt-outline: polygon(39% 31%, 41% 30.8%, 43% 33%, 47% 34.2%, 53% 34.2%, 59% 32.2%, 60.5% 29.7%, 62.5% 29.7%, 67% 31.6%, 72% 33.2%, 75% 37%, 78.4% 44.8%, 75% 47.5%, 72% 48%, 70% 47%, 68.3% 50.5%, 68.1% 55.3%, 68.7% 60.4%, 68% 69%, 64.1% 71.1%, 55% 71%, 45% 70.9%, 34.7% 70.9%, 32% 69.6%, 33% 63%, 34.7% 58.3%, 34% 55%, 35% 51%, 34% 48.5%, 32% 49.9%, 26.3% 49%, 23.5% 47.5%, 26% 42.4%, 29.4% 35.3%, 33% 32.6%);
+    }
+    [data-model="reno-azul"] {
+      --shirt-ratio: 0.855;
+      --art-width: 188.68%;
+      --art-left: -45.28%;
+      --art-top: -51.61%;
+      --shirt-outline: polygon(40% 34.5%, 42.1% 33.8%, 45.5% 37.3%, 50% 38.6%, 55.4% 38.9%, 59.5% 37.5%, 60.5% 35.7%, 65% 37.7%, 69% 40%, 71.8% 45.3%, 75.2% 57.5%, 70.4% 59.3%, 66% 59.6%, 65.2% 62.8%, 65.7% 71%, 64% 79%, 66% 87%, 65% 91%, 59% 92%, 51% 92.4%, 41% 91.3%, 34% 89.4%, 34.8% 85%, 34% 77%, 33.1% 70%, 34% 58.1%, 31% 58%, 28% 56.9%, 25.5% 54.7%, 30.7% 44.8%, 34.5% 37.5%);
+    }
+    [data-model="santa-azul"] {
+      --shirt-ratio: 0.851;
+      --art-width: 147.06%;
+      --art-left: -23.53%;
+      --art-top: -63.33%;
+      --shirt-outline: polygon(38% 39.7%, 40% 38.8%, 42% 41.4%, 47% 43.3%, 53% 44%, 59% 43.6%, 62% 42%, 63.3% 40.2%, 69% 42.3%, 74% 44%, 79% 51.7%, 82.4% 61.7%, 77.4% 63.3%, 69.3% 64.6%, 68% 63.8%, 67.7% 70.5%, 68.2% 76.5%, 68.5% 83.4%, 70% 88%, 68% 94.2%, 62% 97%, 54% 96.6%, 45% 96.4%, 38% 94.3%, 29% 93.3%, 28% 88%, 30.1% 81.3%, 30.6% 75.5%, 31.4% 69.3%, 30.3% 63.4%, 28% 63.5%, 23.7% 62.5%, 17.6% 60.4%, 22.7% 52.1%, 26.7% 45.8%, 32.7% 42.2%);
+    }
+    [data-model="kitty-rosa"] {
+      --shirt-ratio: 0.968;
+      --art-width: 172.41%;
+      --art-left: -37.93%;
+      --art-top: -64.44%;
+      --shirt-outline: polygon(39% 31.1%, 41.5% 30.8%, 43% 33%, 47% 34.3%, 53% 34.5%, 58% 33.5%, 61% 30.7%, 63% 30.6%, 68% 32.8%, 72.2% 34.6%, 77.9% 45.2%, 75.6% 47.3%, 71.7% 48.7%, 68.9% 48.8%, 67.6% 53%, 68.4% 57.7%, 68% 62%, 68% 65%, 67.1% 70.8%, 63% 72%, 56% 72.5%, 46% 72.5%, 37% 71.8%, 33% 70.5%, 33.4% 64.3%, 34.2% 59.4%, 33.6% 54.6%, 34.5% 49.5%, 32.3% 49%, 28% 48.4%, 23.5% 46.4%, 26% 41.2%, 29% 35.5%, 34% 32.8%);
+    }
+    @media (max-width: 760px) {
+      .polo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .polo-dialog[open], .polo-shirt { animation: none; }
+    }
     @media (max-width: 400px) {
       .dialog-actions { grid-template-columns: 1fr; }
     }
@@ -282,15 +411,15 @@
               <b>Consultar <span aria-hidden="true">→</span></b>
             </div>
           </a>
-          <a class="category-card" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20cotizar%20uniformes%20sublimados.%20%C2%BFQu%C3%A9%20opciones%20tienen%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+          <a class="category-card" href="#polos-navidenos">
             <div class="card-ornaments" aria-hidden="true">
               <span class="santa-hat"></span><span class="reindeer">🦌</span>
             </div>
             <div class="image-wrap"><img src="uniformes.jpg" alt="" width="735" height="940" loading="lazy"></div>
             <div class="card-copy">
               <h3>Uniformes sublimados</h3>
-              <p>Uniformes personalizados para equipos y empresas.</p>
-              <b>Consultar <span aria-hidden="true">→</span></b>
+              <p>Descubre nuestros polos navideños sublimados.</p>
+              <b>Ver camisetas <span aria-hidden="true">→</span></b>
             </div>
           </a>
           <a class="category-card" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20consultar%20por%20el%20servicio%20t%C3%A9cnico%20para%20mi%20m%C3%A1quina%20de%20coser.%20%C2%BFC%C3%B3mo%20puedo%20coordinar%20una%20revisi%C3%B3n%3F" target="_blank" rel="noopener">
@@ -303,6 +432,30 @@
               <p>Mantenimiento y reparación de máquinas de coser.</p>
               <b>Consultar <span aria-hidden="true">→</span></b>
             </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="polo-catalog" id="polos-navidenos" aria-labelledby="polo-catalog-title" tabindex="-1">
+      <div class="section">
+        <a class="polo-return" href="#servicios">← Volver a servicios</a>
+        <h2 id="polo-catalog-title">Polos navideños sublimados</h2>
+        <div class="polo-grid">
++          <a class="polo-card" data-model="santa-rojo" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20pedir%20el%20modelo%20%C2%ABPolo%20navide%C3%B1o%20para%20ni%C3%B1a%20%E2%80%93%20Santa%20Claus%20rojo%C2%BB.%20%C2%BFQu%C3%A9%20tallas%20tienen%20disponibles%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+            <img src="polo-santa-claus-rojo.png" alt="" width="896" height="1200" loading="lazy">
+            <span class="polo-card-copy"><strong>Polo navideño para niña – Santa Claus rojo</strong><span>Ver diseño <span aria-hidden="true">→</span></span></span>
+          </a>
+          <a class="polo-card" data-model="reno-azul" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20pedir%20el%20modelo%20%C2%ABPolo%20navide%C3%B1o%20para%20ni%C3%B1o%20%E2%80%93%20Reno%20azul%C2%BB.%20%C2%BFQu%C3%A9%20tallas%20tienen%20disponibles%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+            <img src="polo-reno-azul.png" alt="" width="1024" height="1024" loading="lazy">
+            <span class="polo-card-copy"><strong>Polo navideño para niño – Reno azul</strong><span>Ver diseño <span aria-hidden="true">→</span></span></span>
+          </a>
+          <a class="polo-card" data-model="santa-azul" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20pedir%20el%20modelo%20%C2%ABPolo%20navide%C3%B1o%20para%20ni%C3%B1o%20%E2%80%93%20Santa%20Claus%20azul%C2%BB.%20%C2%BFQu%C3%A9%20tallas%20tienen%20disponibles%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+            <img src="polo-santa-claus-azul.jpg" alt="" width="896" height="1193" loading="lazy">
+            <span class="polo-card-copy"><strong>Polo navideño para niño – Santa Claus azul</strong><span>Ver diseño <span aria-hidden="true">→</span></span></span>
+          </a>
+          <a class="polo-card" data-model="kitty-rosa" href="https://wa.me/51901409699?text=Hola%2C%20MAJIN%20SERVICE.%20Quisiera%20pedir%20el%20modelo%20%C2%ABPolo%20navide%C3%B1o%20para%20ni%C3%B1a%20%E2%80%93%20Hello%20Kitty%20rosa%C2%BB.%20%C2%BFQu%C3%A9%20tallas%20tienen%20disponibles%20y%20cu%C3%A1l%20es%20el%20precio%3F" target="_blank" rel="noopener">
+            <img src="polo-hello-kitty-rosa.jpg" alt="" width="896" height="1193" loading="lazy">
+            <span class="polo-card-copy"><strong>Polo navideño para niña – Hello Kitty rosa</strong><span>Ver diseño <span aria-hidden="true">→</span></span></span>
           </a>
         </div>
       </div>
@@ -333,6 +486,21 @@
       </div>
     </div>
   </dialog>
+  <dialog class="service-dialog polo-dialog" id="polo-dialog" aria-labelledby="polo-dialog-title">
+    <div class="dialog-heading">
+      <span class="ornament" aria-hidden="true">✦ ❄ ✦</span>
+      <h2 id="polo-dialog-title">Vista del polo</h2>
+    </div>
+    <div class="dialog-content">
+      <figure class="polo-scene">
+        <div class="polo-shirt"><img id="polo-figure" alt=""></div>
+      </figure>
+      <div class="dialog-actions">
+        <a class="btn" id="polo-whatsapp" target="_blank" rel="noopener">Ir a WhatsApp</a>
+        <button class="btn dialog-stay" id="polo-back" type="button" autofocus>Atrás</button>
+      </div>
+    </div>
+  </dialog>
   <script>
     const dialog = document.getElementById('service-dialog');
     const title = document.getElementById('dialog-title');
@@ -342,7 +510,7 @@
     let activeCard;
 
     if (typeof dialog.showModal === 'function') {
-      document.querySelectorAll('.category-card').forEach(card => {
+      document.querySelectorAll('.category-card[href^="https://wa.me/"]').forEach(card => {
         card.setAttribute('aria-haspopup', 'dialog');
         card.addEventListener('click', event => {
           event.preventDefault();
@@ -357,6 +525,35 @@
       stay.addEventListener('click', () => dialog.close());
       go.addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => activeCard?.focus());
+    }
+
+    const poloDialog = document.getElementById('polo-dialog');
+    const poloTitle = document.getElementById('polo-dialog-title');
+    const poloPhoto = document.getElementById('polo-figure');
+    const poloScene = poloDialog.querySelector('.polo-scene');
+    const poloWhatsApp = document.getElementById('polo-whatsapp');
+    const poloBack = document.getElementById('polo-back');
+    let activePolo;
+
+    if (typeof poloDialog.showModal === 'function') {
+      document.querySelectorAll('.polo-card').forEach(card => {
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          activePolo = card;
+          const photo = card.querySelector('img');
+          const name = card.querySelector('strong').textContent;
+          poloTitle.textContent = name;
+          poloPhoto.alt = 'Frente del ' + name.toLowerCase();
+          poloPhoto.src = photo.src;
+          poloScene.dataset.model = card.dataset.model;
+          poloWhatsApp.href = card.href;
+          poloDialog.showModal();
+        });
+      });
+      poloBack.addEventListener('click', () => poloDialog.close());
+      poloDialog.addEventListener('close', () => activePolo?.focus());
     }
   </script>
 </body>
