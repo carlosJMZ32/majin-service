@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101c">
+  <title>MAJIN Service</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="galeria.js" defer></script>
+</head>
+<body>
+  <main class="portada">
+    <div class="arcos" aria-hidden="true"></div>
+    <h1 class="marca">
+      <span class="marca-giro">
+        <img src="assets/logo-majin.png"
+             alt="MAJIN Service · Sublimados digitales y estampados DTF"
+             width="3500" height="1581" fetchpriority="high">
+        <img class="marca-texto" src="assets/logo-majin.png" alt="" aria-hidden="true"
+             width="3500" height="1581">
+      </span>
+    </h1>
+
+    <section class="categorias" aria-label="Servicios de MAJIN Service">
+      <article class="categoria categoria-sublimacion">
+        <img src="assets/sublimados-digitales.jpg" alt="Impresora de sublimación junto a una camiseta deportiva"
+             width="840" height="520" decoding="async">
+        <h2>
+          <button class="categoria-abrir" type="button" aria-haspopup="dialog" aria-controls="galeria-futbol">
+            Sublimados <span>digitales</span>
+            <span class="categoria-galeria-icono" aria-hidden="true"></span>
+          </button>
+        </h2>
+      </article>
+
+      <article class="categoria categoria-dtf">
+        <img src="assets/estampados-dtf.jpg" alt="Aplicación de un estampado DTF sobre una camiseta negra"
+             width="840" height="520" decoding="async">
+        <h2>Estampados <span>DTF</span></h2>
+      </article>
+
+      <article class="categoria categoria-confeccion">
+        <img src="assets/confeccion-de-prendas.jpg" alt="Máquina industrial cosiendo tela deportiva"
+             width="840" height="520" decoding="async">
+        <h2>Confección <span>de prendas</span></h2>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="galeria" id="galeria-futbol" aria-labelledby="galeria-titulo">
+    <header class="galeria-cabecera">
+      <h2 id="galeria-titulo">Camisetas de fútbol</h2>
+      <form method="dialog">
+        <button class="galeria-boton" type="submit" aria-label="Cerrar galería" autofocus>×</button>
+      </form>
+    </header>
+
+    <ul class="galeria-fotos" tabindex="0" aria-label="Diseños de camisetas de fútbol" aria-describedby="galeria-instruccion">
+      <li><img src="assets/futbol-celeste.jpg" width="760" height="760" alt="Camiseta blanca con franjas celestes y cuello azul marino" draggable="false"></li>
+      <li><img src="assets/futbol-rojo.jpg" width="760" height="760" alt="Camiseta roja y negra con trazos diagonales" loading="lazy" draggable="false"></li>
+      <li><img src="assets/futbol-azul.jpg" width="760" height="760" alt="Camiseta azul con detalles dorados en los hombros" loading="lazy" draggable="false"></li>
+      <li><img src="assets/futbol-verde.jpg" width="760" height="760" alt="Camiseta verde esmeralda con líneas diagonales en menta" loading="lazy" draggable="false"></li>
+      <li><img src="assets/futbol-amarillo.jpg" width="760" height="760" alt="Camiseta gris carbón con paneles amarillo dorado" loading="lazy" draggable="false"></li>
+      <li><img src="assets/futbol-granate.jpg" width="760" height="760" alt="Camiseta blanca con banda diagonal granate" loading="lazy" draggable="false"></li>
+      <li><img src="assets/futbol-violeta.jpg" width="760" height="760" alt="Camiseta violeta con detalles turquesa" loading="lazy" draggable="false"></li>
+    </ul>
+
+    <footer class="galeria-controles">
+      <progress class="galeria-posicion" max="1" value="0" aria-label="Posición en la galería"></progress>
+      <p class="galeria-instruccion" id="galeria-instruccion">Desliza para ver más camisetas</p>
+    </footer>
+  </dialog>
+</body>
+</html>
